@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="junit-platform-commons-1.12.2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/org/junit/platform/junit-platform-commons/1.12.2/junit-platform-commons-1.12.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

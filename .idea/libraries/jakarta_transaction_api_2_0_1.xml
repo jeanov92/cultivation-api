@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jakarta.transaction-api-2.0.1">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/jakarta/transaction/jakarta.transaction-api/2.0.1/jakarta.transaction-api-2.0.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

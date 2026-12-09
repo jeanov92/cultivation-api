@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="spring-web-6.2.19">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/org/springframework/spring-web/6.2.19/spring-web-6.2.19.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

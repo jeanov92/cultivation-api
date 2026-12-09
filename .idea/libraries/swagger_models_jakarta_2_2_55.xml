@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="swagger-models-jakarta-2.2.55">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/io/swagger/core/v3/swagger-models-jakarta/2.2.55/swagger-models-jakarta-2.2.55.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

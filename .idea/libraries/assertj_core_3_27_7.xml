@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="assertj-core-3.27.7">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/org/assertj/assertj-core/3.27.7/assertj-core-3.27.7.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

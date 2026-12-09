@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="jakarta.activation-api-2.1.4">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/jakarta/activation/jakarta.activation-api/2.1.4/jakarta.activation-api-2.1.4.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="junit-platform-launcher-1.12.2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/org/junit/platform/junit-platform-launcher/1.12.2/junit-platform-launcher-1.12.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

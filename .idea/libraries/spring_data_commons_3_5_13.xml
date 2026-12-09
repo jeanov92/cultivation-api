@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="spring-data-commons-3.5.13">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/org/springframework/data/spring-data-commons/3.5.13/spring-data-commons-3.5.13.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

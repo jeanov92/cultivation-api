@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="micrometer-observation-1.15.12">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/io/micrometer/micrometer-observation/1.15.12/micrometer-observation-1.15.12.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

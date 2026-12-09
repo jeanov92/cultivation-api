@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="hibernate-core-6.6.53.Final">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/org/hibernate/orm/hibernate-core/6.6.53.Final/hibernate-core-6.6.53.Final.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

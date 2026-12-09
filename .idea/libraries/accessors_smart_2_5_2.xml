@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="accessors-smart-2.5.2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/net/minidev/accessors-smart/2.5.2/accessors-smart-2.5.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

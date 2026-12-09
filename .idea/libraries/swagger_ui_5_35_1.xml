@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="swagger-ui-5.35.1">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/org/webjars/swagger-ui/5.35.1/swagger-ui-5.35.1.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>

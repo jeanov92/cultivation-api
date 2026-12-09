@@ -1,0 +1,9 @@
+<component name="libraryTable">
+  <library name="awaitility-4.2.2">
+    <CLASSES>
+      <root url="jar://$PROJECT_DIR$/target/maven-repository/org/awaitility/awaitility/4.2.2/awaitility-4.2.2.jar!/" />
+    </CLASSES>
+    <JAVADOC />
+    <SOURCES />
+  </library>
+</component>
