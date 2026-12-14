@@ -68,4 +68,4 @@ La confirmación vuelve a comprobar el destino bajo bloqueo, la huella y los dat
 | 422 `INVALID_BACKUP` | Revisar versión, productor, campos, referencias y reglas de dominio. El lector limita el anidamiento a 32 niveles. |
 | 503 `EVIDENCE_UNAVAILABLE` | Verificar permisos de la cuenta del servicio y disponibilidad de la carpeta de confianza. |
 
-La operación acepta exclusivamente respaldos 1.0 generados y verificados por Mi Cultivo. Se aplican validaciones de tipos, reconstrucción del modelo y reglas semánticas. El validador general de JSON Schema, la importación de archivos de ChatGPT o versiones anteriores, la conciliación de conflictos, el cálculo de rachas y la interfaz de intercambio quedan para fases siguientes.
+La operación acepta exclusivamente respaldos 1.0 generados y verificados por Mi Cultivo. Se aplican validaciones de tipos, reconstrucción del modelo y reglas semánticas. Para combinar historiales desde Datos, consultá la [guía de importación](IMPORT.md).

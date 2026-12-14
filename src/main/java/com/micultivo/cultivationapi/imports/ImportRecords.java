@@ -13,6 +13,7 @@ import com.micultivo.cultivationapi.session.api.SessionDetails;
 import com.micultivo.cultivationapi.session.persistence.CultivationSession;
 import com.micultivo.cultivationapi.session.persistence.CultivationSessionRepository;
 import com.micultivo.cultivationapi.session.persistence.SessionTime;
+import com.micultivo.cultivationapi.statistics.PracticeStatistics;
 import jakarta.persistence.EntityManager;
 import jakarta.validation.Validator;
 import java.time.LocalDate;
@@ -97,7 +98,7 @@ class ImportRecords {
                 if (data.startedAt() != null && SessionTime.startInstant(data.startedAt(), data.timeZone()) == null) {
                     warnings.add("LOCAL_START_ONLY");
                 }
-                var date = ImportImpact.calendarDate(row, state.zone);
+                var date = PracticeStatistics.calendarDate(row, state.zone);
                 if (date != null && "completed".equals(data.status()) && date.isAfter(state.today)) {
                     warnings.add("FUTURE_COMPLETED_SESSION");
                 }

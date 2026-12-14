@@ -15,10 +15,12 @@ class ImportState {
     final Map<String, String> kinds = new HashMap<>();
     final ZoneId zone;
     final LocalDate today;
+    final LocalDate knownFrom;
 
     ImportState(BackupDocument document, Clock clock) {
         zone = document.calendar() == null ? null : ZoneId.of(document.calendar().timeZone());
         today = zone == null ? null : LocalDate.now(clock.withZone(zone));
+        knownFrom = zone == null ? null : document.calendar().catalogKnownFrom();
         add("cultivations", document.cultivations());
         add("days", document.days());
         add("sessions", document.sessions());

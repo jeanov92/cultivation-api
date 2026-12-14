@@ -58,6 +58,10 @@ public class PracticeCalendar {
         return read(false);
     }
 
+    public LocalDate today() {
+        return LocalDate.now(clock.withZone(ZoneId.of(settings().timeZone())));
+    }
+
     // Serialize changes to periods and plans on the single user's calendar row.
     public ZoneId lockZone() {
         identities.lockForRestore();

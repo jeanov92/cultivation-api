@@ -1,6 +1,6 @@
 # Fase 1 · Preservación del historial
 
-El backend incorpora el modelo de la [propuesta aprobada](IMPORT_EXPORT_CONTRACT_PROPOSAL.md), la migración puntual y las [operaciones REST de la fase 1](README.md). La interfaz actual sigue consumiendo la API anterior. La compatibilidad está habilitada por defecto.
+El backend incorpora el modelo de la [propuesta aprobada](IMPORT_EXPORT_CONTRACT_PROPOSAL.md), la migración puntual y las [operaciones REST de la fase 1](README.md). La interfaz de la fase 4 ya usa la API v2.
 
 ## Verificación de la migración
 
@@ -21,6 +21,5 @@ Conservá el respaldo físico original, la respuesta anterior de sesiones y el e
 
 ## Pendientes
 
-- Adaptar la interfaz al catálogo y a las sesiones v2 antes de desactivar la compatibilidad. La UI actual agrega minutos sin distinguir su procedencia y no edita todos los campos estructurados.
 - Confirmar los períodos, la cobertura fiable y los estados de realización. Configurar la zona del calendario no completa automáticamente los horarios históricos.
-- La [fase 2](BACKUP_RESTORE.md) incorpora respaldo portable, índice, custodia de evidencia y restauración en destino vacío. La [fase 3](IMPORT.md) incorpora la importación por API. En fase 4 queda integrar la experiencia de uso y las estadísticas, incluidas rachas por período.
+- Revisar las prácticas sin estado confirmado en Sesiones antes de interpretar las estadísticas. Consultá el [respaldo](BACKUP_RESTORE.md) y la [importación](IMPORT.md) antes de combinar historiales.

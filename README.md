@@ -20,7 +20,7 @@ Consulta el historial del proyecto en [CHANGELOG.md](CHANGELOG.md).
 
 ## API v2
 
-Las altas locales reciben UUID del servidor. Las importaciones conservan los UUID del archivo. Las fechas se expresan como `YYYY-MM-DD`. La exportación por selección sigue pendiente.
+Las altas locales reciben UUID del servidor. Las importaciones conservan los UUID del archivo. Las fechas se expresan como `YYYY-MM-DD`.
 
 | Ruta bajo `/api/v2` | Operaciones |
 |---|---|
@@ -50,11 +50,25 @@ Ejemplo ficticio para POST de sesión. Sustituí el UUID por el de un cultivo de
 
 Permite repetir fecha y actividades. El efectivo resuelto es 35 minutos estimados en este ejemplo. Si no se informa el descanso ni el efectivo, se desconoce el efectivo. PUT reemplaza la sesión completa. Incluí los campos que quieras conservar y revisá su procedencia y precisión. Excluí los campos de respuesta `id`, `version`, `resolvedEffectiveMinutes`, `effectiveOrigin`, `effectiveQuality` y `warnings`.
 
-Mientras la interfaz consuma la API anterior, dejá `cultivation.legacy-compatibility=true` (valor predeterminado). Bloquea escrituras v2 incompatibles con esa lista, incluidas sesiones planificadas, sin fecha, sin actividad o sin duración positiva representable. Con el ajuste en `false`, la API v2 admite sesiones parciales y la lista anterior devuelve 409 si no puede mostrarlas todas.
+La interfaz de la fase 4 consume la API v2. El valor predeterminado `cultivation.legacy-compatibility=false` permite sesiones parciales. La lista anterior responde 409 si alguna sesión es imposible de representar. Si todavía usás la interfaz antigua, iniciá el servicio con `--cultivation.legacy-compatibility=true` antes de admitir nuevos registros. Esa opción no transforma datos ya guardados.
+
+## Calendario, estadísticas y selección
+
+En una base nueva, configurá la zona en Calendario. Si vas a restaurar un respaldo, hacelo antes de configurar la base. El calendario determina el día civil de cada sesión con inicio inequívoco. La fecha de origen se conserva. Confirmá la cobertura solo después de revisar los períodos del catálogo. Un cultivo sin períodos conocidos impide derivar el descanso global de planes individuales.
+
+| Consulta | Resultado |
+|---|---|
+| `GET /api/v2/calendar/today` | Fecha actual según el reloj del servidor y la zona configurada. |
+| `GET /api/v2/statistics/consistency` | 14 días hasta hoy por defecto. Acepta `from` y `through` inclusivos, hasta 3660 días, y `scope=global` o `scope=cultivation&cultivationId=UUID`. Incluye evidencia diaria, racha al corte, tiempos y cobertura. Cada referencia se concilia en su propio período. |
+| `GET /api/exports` | JSON 1.0 de tipo `selection`. Requiere al menos un filtro entre `cultivationId`, `sessionId`, `from` y `through`. El archivo conserva los padres de cada registro. Una sesión individual solo incluye su jornada y cultivo asociados. |
+
+Al filtrar por cultivo, `includeGlobalPlans=true` agrega los planes globales. En rangos, `includeUndated=true` incorpora registros sin fecha salvo referencias con período incompleto. La cabecera `X-Omitted-Undated-Sessions` indica cuántas sesiones sin fecha se excluyeron. Revisá textos y datos protegidos antes de compartir o reimportar una selección.
+
+El progreso considera sesiones realizadas hasta hoy. Un total positivo activa el día. El efectivo se cuenta una sola vez y puede desconocerse. Un descanso conserva la racha sin incrementarla. Si hubo actividad, prevalece sobre el plan. La racha individual reinicia al reactivar el cultivo. El día abierto sin actividad conserva provisionalmente la racha anterior.
 
 ## Respaldo y restauración
 
-La [guía de la fase 2](BACKUP_RESTORE.md) explica cómo descargar un respaldo JSON 1.0, custodiar la evidencia independiente y probar la restauración en una base vacía. La interfaz todavía utiliza la API anterior.
+La [guía de la fase 2](BACKUP_RESTORE.md) explica cómo descargar un respaldo JSON 1.0, custodiar la evidencia independiente y probar la restauración en una base vacía. Estas operaciones están disponibles en Datos.
 
 | Método y ruta | Resultado |
 |---|---|
@@ -65,7 +79,7 @@ La [guía de la fase 2](BACKUP_RESTORE.md) explica cómo descargar un respaldo J
 
 ## Importar historial de ChatGPT
 
-Usá la [guía de importación](IMPORT.md) para revisar un documento JSON 1.0, comparar cambios y resolver coincidencias. Conservá una copia del archivo aceptado con sus UUID. La compatibilidad con la interfaz anterior sigue habilitada por defecto.
+Usá la [guía de importación](IMPORT.md) para revisar un documento JSON 1.0, comparar cambios y resolver coincidencias. Conservá una copia del archivo aceptado con sus UUID.
 
 | Método y ruta | Resultado |
 |---|---|

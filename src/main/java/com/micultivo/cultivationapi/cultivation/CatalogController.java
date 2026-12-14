@@ -28,6 +28,11 @@ public class CatalogController {
         return calendar.settings();
     }
 
+    @GetMapping("/calendar/today")
+    public LocalDate today() {
+        return calendar.today();
+    }
+
     @PutMapping("/calendar")
     public PracticeCalendar.Settings configure(@Valid @RequestBody PracticeCalendar.Settings settings) {
         return calendar.configure(settings);

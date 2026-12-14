@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+### Fase 4 de uso personal
+
+- Consultas de constancia global y por cultivo con rachas por período, descansos, evidencia diaria y conciliación de referencias.
+- Exportación de selecciones por sesión, cultivo o fechas, con sus dependencias.
+- Interfaz v2 y sesiones parciales habilitadas por defecto. Los clientes antiguos pueden activar la protección de compatibilidad.
+
 ### Fase 3 de importación
 
 - Validación de historial, selección e incrementos JSON 1.0 con vista previa y reporte por registro.

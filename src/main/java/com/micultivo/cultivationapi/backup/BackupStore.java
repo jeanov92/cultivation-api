@@ -43,7 +43,15 @@ public class BackupStore {
         return snapshot(Instant.EPOCH, calendar.settingsIfConfigured());
     }
 
+    public BackupDocument statisticsState() {
+        return snapshot(Instant.EPOCH, calendar.settings(), true);
+    }
+
     private BackupDocument snapshot(Instant generatedAt, PracticeCalendar.Settings settings) {
+        return snapshot(generatedAt, settings, false);
+    }
+
+    private BackupDocument snapshot(Instant generatedAt, PracticeCalendar.Settings settings, boolean statisticsOnly) {
         var cultivations = catalog.list(null).stream().map(c -> {
             var node = format.object(c);
             if (c.activePeriods().isEmpty()) node.remove("activePeriods");
@@ -51,7 +59,7 @@ public class BackupStore {
         }).toList();
         var days = catalog.days(null).stream().map(format::object).toList();
         var sessions = sessions().stream().map(session -> {
-            if (session.warnings().contains("UNCLASSIFIED_LEGACY_DURATION")) {
+            if (!statisticsOnly && session.warnings().contains("UNCLASSIFIED_LEGACY_DURATION")) {
                 throw DomainException.conflict("Classify legacy durations before exporting a complete backup.");
             }
             return format.object(session.details()).put("id", session.publicId().toString());

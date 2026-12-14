@@ -874,7 +874,7 @@ Por ejemplo, si se editaron las notas en la app y vuelve el archivo original, la
 
 ### 6.4 API y reporte de importación
 
-Las rutas del MVP son independientes de la versión del archivo. `POST /api/imports/preview` recibe el documento. `POST /api/imports/confirm` recibe el mismo documento, la huella y decisiones por ID. Para restaurar usar una operación explícita separada con su propia previsualización. La descarga por tipo y filtros mediante `GET /api/exports` sigue pendiente.
+Las rutas del MVP son independientes de la versión del archivo. `POST /api/imports/preview` recibe el documento. `POST /api/imports/confirm` recibe el mismo documento, la huella y decisiones por ID. Para restaurar usar una operación explícita separada con su propia previsualización. La descarga de selecciones se realiza mediante `GET /api/exports` con los [filtros de la fase 4](README.md).
 
 - Vista previa procesable con 200, `canConfirm`, `previewHash`, recuentos propuestos y lista de incidencias. Por elemento incluir `collection`, `id` cuando se conozca, `path`, `action`, `code` y `message`. Un nivel de ayuda fuera de rango en la primera actividad de la primera sesión se señala en `/sessions/0/activities/0/helpLevel`.
 - Confirmación con `committed`, contadores totales y por colección de `imported`, `updated`, `skipped`, `rejected` y `conflicts`. Un único resultado principal por registro, advertencias aparte. Las actividades no inflan el número de sesiones. Si hubo reversión, altas y actualizaciones efectivas son cero. Distinguir las operaciones válidas pendientes como `notApplied`.

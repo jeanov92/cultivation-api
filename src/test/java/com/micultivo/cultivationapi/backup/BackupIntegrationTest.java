@@ -203,6 +203,61 @@ class BackupIntegrationTest {
     }
 
     @Test
+    void reproducesContractExample54WithIndependentTestEvidence() throws Exception {
+        var sample = new org.springframework.core.io.ClassPathResource("contract/example-5-4.json");
+        var doc = (ObjectNode) mapper.readTree(sample.getContentAsByteArray());
+        // Render the synthetic example as the application would export it, including the derived start date.
+        doc.put("producer", "mi-cultivo");
+        ((ObjectNode) doc.at("/sessions/1")).put("date", "2001-03-04");
+        for (var rest : doc.get("plannedRests")) {
+            for (String field : java.util.List.of("plannedAt", "cancelledAt")) {
+                if (rest.has(field)) ((ObjectNode) rest).put(field, java.time.Instant.parse(rest.get(field).asText()).toString());
+            }
+        }
+        byte[] bytes = mapper.writeValueAsBytes(doc);
+        evidence.register(bytes);
+        service.confirm(bytes, service.preview(bytes).token());
+        String path = "/api/v2/statistics/consistency?from=2001-03-01&through=2001-03-04";
+        mvc.perform(get(path)).andExpect(status().isOk()).andExpect(jsonPath("$.streak").value(2))
+                .andExpect(jsonPath("$.activeDays").value(2)).andExpect(jsonPath("$.days[1].cause").value("GLOBAL_PLAN"))
+                .andExpect(jsonPath("$.days[2].cause").value("ALL_PLANNED"))
+                .andExpect(jsonPath("$.days[2].planIds.length()").value(2));
+        for (int i = 0; i < 2; i++) {
+            mvc.perform(get(path).param("scope", "cultivation").param("cultivationId", doc.at("/cultivations/" + i + "/id").asText()))
+                    .andExpect(status().isOk()).andExpect(jsonPath("$.streak").value(i == 0 ? 2 : 0))
+                    .andExpect(jsonPath("$.days[3].planIds.length()").value(1))
+                    .andExpect(jsonPath("$.days[3].state").value(i == 0 ? "active" : "plannedRest"));
+        }
+        assertThat(mapper.readTree(service.export().content()).get("plannedRests").size()).isEqualTo(6);
+    }
+
+    @Test
+    void queriesRestoredEvidenceAndExportsOnlyTheSelectedSessionWithParents() throws Exception {
+        byte[] sample = fixture();
+        evidence.register(sample);
+        service.confirm(sample, service.preview(sample).token());
+        catalog.create(Cultivation.Profile.named("Excluded"));
+        mvc.perform(get("/api/v2/statistics/consistency").param("from", "2001-01-02").param("through", "2001-01-03"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.activeDays").value(1))
+                .andExpect(jsonPath("$.days[0].state").value("active"))
+                .andExpect(jsonPath("$.days[0].planIds.length()").value(1))
+                .andExpect(jsonPath("$.days[1].streak").value(0))
+                .andExpect(jsonPath("$.completeCoverage").value(false));
+        var result = mvc.perform(get("/api/exports").param("sessionId", "00000000-0000-4000-8000-000000000003"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.days.length()").value(1))
+                .andExpect(jsonPath("$.cultivations.length()").value(1)).andExpect(jsonPath("$.entries.length()").value(0))
+                .andExpect(jsonPath("$.plannedRests.length()").value(0)).andExpect(jsonPath("$.calendar").doesNotExist())
+                .andReturn().getResponse().getContentAsByteArray();
+        assertThat(mapper.readTree(result).toString()).doesNotContain("Excluded", "retiredIds");
+        mvc.perform(post("/api/imports/preview").contentType(APPLICATION_JSON).content(result))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.totals.skipped").value(3));
+        mvc.perform(get("/api/exports").param("from", "2001-01-02").param("through", "2001-01-02"))
+                .andExpect(status().isOk()).andExpect(jsonPath("$.plannedRests.length()").value(2))
+                .andExpect(jsonPath("$.days.length()").value(1));
+        mvc.perform(get("/api/exports")).andExpect(status().isUnprocessableEntity());
+    }
+
+    @Test
     void malformedTrustedBackupCannotPassPreview() throws Exception {
         var root = (ObjectNode) mapper.readTree(fixture());
         for (String key : new String[]{"kind", "producer", "schemaVersion"}) {

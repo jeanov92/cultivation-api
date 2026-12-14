@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "backup",
+  "producer": "example",
+  "generatedAt": "2001-03-05T12:00:00Z",
+  "calendar": {
+    "timeZone": "America/Argentina/Buenos_Aires",
+    "catalogKnownFrom": "2001-03-01"
+  },
+  "cultivations": [
+    {
+      "id": "10c15dee-fe9d-4fca-828c-a6646c2ed7ff",
+      "meta": { "source": "synthetic" },
+      "name": "Ejemplo A",
+      "activePeriods": [{ "from": "2001-03-01" }]
+    },
+    {
+      "id": "15bf1d4a-a654-4054-8cf3-3efa1aba5de5",
+      "meta": { "source": "synthetic" },
+      "name": "Ejemplo B",
+      "activePeriods": [{ "from": "2001-03-01", "until": "2001-03-05" }]
+    }
+  ],
+  "days": [],
+  "sessions": [
+    {
+      "id": "cf77069b-ca64-4333-95d4-b016acd8426e",
+      "meta": { "source": "synthetic" },
+      "cultivationId": "10c15dee-fe9d-4fca-828c-a6646c2ed7ff",
+      "status": "completed",
+      "date": "2001-03-01",
+      "totalMinutes": 20
+    },
+    {
+      "id": "e94a6381-320e-45cc-9c67-de069d854f9e",
+      "meta": { "source": "synthetic" },
+      "cultivationId": "10c15dee-fe9d-4fca-828c-a6646c2ed7ff",
+      "status": "completed",
+      "startedAt": "2001-03-04T14:00-03:00",
+      "totalMinutes": 15
+    }
+  ],
+  "plannedRests": [
+    {
+      "id": "b0afd92a-361d-4f4a-ae51-afda958fa49e",
+      "meta": { "source": "synthetic" },
+      "targetDate": "2001-03-02",
+      "plannedAt": "2001-03-01T20:00:00-03:00",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "scope": "global"
+    },
+    {
+      "id": "b4a3b78e-e4d7-48c8-a246-677102f77d86",
+      "meta": { "source": "synthetic" },
+      "targetDate": "2001-03-03",
+      "plannedAt": "2001-03-03T08:00:00-03:00",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "scope": "cultivation",
+      "cultivationId": "10c15dee-fe9d-4fca-828c-a6646c2ed7ff"
+    },
+    {
+      "id": "254b8682-1329-43d0-b3e4-5d57b370711d",
+      "meta": { "source": "synthetic" },
+      "targetDate": "2001-03-03",
+      "plannedAt": "2001-03-04T02:30:00Z",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "scope": "cultivation",
+      "cultivationId": "15bf1d4a-a654-4054-8cf3-3efa1aba5de5"
+    },
+    {
+      "id": "09d8ffc2-4866-4644-b53d-1f1f5338aa23",
+      "meta": { "source": "synthetic" },
+      "targetDate": "2001-03-04",
+      "plannedAt": "2001-03-04T09:00:00-03:00",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "scope": "cultivation",
+      "cultivationId": "10c15dee-fe9d-4fca-828c-a6646c2ed7ff"
+    },
+    {
+      "id": "5bb1195d-2933-4278-beef-36dc63c7df9d",
+      "meta": { "source": "synthetic" },
+      "targetDate": "2001-03-04",
+      "plannedAt": "2001-03-03T16:00:00-03:00",
+      "cancelledAt": "2001-03-04T08:15:00-03:00",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "scope": "cultivation",
+      "cultivationId": "15bf1d4a-a654-4054-8cf3-3efa1aba5de5"
+    },
+    {
+      "id": "717897bd-5a38-4e90-8b85-f1cddffa26ce",
+      "meta": { "source": "synthetic" },
+      "targetDate": "2001-03-04",
+      "plannedAt": "2001-03-04T11:30:00-03:00",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "scope": "cultivation",
+      "cultivationId": "15bf1d4a-a654-4054-8cf3-3efa1aba5de5"
+    }
+  ],
+  "entries": [],
+  "references": [],
+  "retiredIds": []
+}
