@@ -2,12 +2,18 @@
 
 ## Sin publicar
 
+### Fase 2 de respaldo y restauración
+
+- Respaldo completo en JSON 1.0 e índice reducido para elegir contexto por UUID.
+- Registro de huellas SHA-256 independiente de H2 y verificación en la vista previa y la confirmación.
+- Restauración en destino vacío con bloqueo de altas concurrentes, validación y comparación antes de confirmar la transacción. Se conservan los períodos, los planes cancelados y los identificadores retirados.
+
 ### Fase 1 de preservación del historial
 
 - Nuevo catálogo con UUID, períodos de actividad, jornadas y sesiones con varias actividades ordenadas.
 - API v2 con tiempos declarados y calculados, procedencia, control de versiones y descansos planificados por día y ámbito.
 - Migración de sesiones anteriores con verificación y recuperación documentadas. Se mantiene la API que usa la interfaz actual.
-- Contrato de intercambio 1.0 documentado. Las operaciones generales de importación y exportación siguen pendientes.
+- Contrato de intercambio 1.0 documentado.
 
 ### Documentación OpenAPI
 

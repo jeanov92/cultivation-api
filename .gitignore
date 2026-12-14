@@ -1,3 +1,6 @@
 /data/
 /target/
 /mi-cultivo-poc-*.json
+/.backup-trust/
+/mi-cultivo-backup*.json
+/mi-cultivo-index*.json

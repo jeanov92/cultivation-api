@@ -22,7 +22,12 @@ public class RecordIdentities {
     }
 
     public void register(UUID id, String kind) {
+        lockForRestore();
         jdbc.update("INSERT INTO record_identity (public_id, record_kind) VALUES (?, ?)", id, kind);
+    }
+
+    public void lockForRestore() {
+        jdbc.queryForObject("SELECT singleton FROM restore_guard WHERE singleton=1 FOR UPDATE", Integer.class);
     }
 
     public long nextSessionId() {

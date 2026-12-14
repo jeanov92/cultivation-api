@@ -4,13 +4,13 @@ API REST de Mi Cultivo para uso personal. Carece de autenticación. Usala en un 
 
 ## Ejecutar
 
-Instala JDK 21 y Maven 3.6.3 o posterior. Comprueba con `mvn -v` que Maven usa Java 21. Desde la raíz del proyecto ejecuta:
+Instala JDK 21 y Maven 3.6.3 o posterior. Comprueba con `mvn -v` que Maven usa Java 21. Desde la raíz del proyecto ejecuta el siguiente comando para limitar el acceso al equipo local.
 
 ```sh
-mvn spring-boot:run
+mvn spring-boot:run "-Dspring-boot.run.arguments=--server.address=127.0.0.1"
 ```
 
-La API escucha en `http://localhost:8080`. H2 guarda los datos en `./data/cultivation.mv.db`. Al arrancar, Spring aplica el DDL idempotente de `V1__domain.sql` y Hibernate valida el esquema. El directorio `data/` está excluido de Git. Antes de abrir una base de la versión anterior, consultá el [procedimiento de migración y recuperación](FASE_1_PENDIENTES.md).
+La API escucha en `http://localhost:8080`. H2 guarda los datos en `./data/cultivation.mv.db`. Al arrancar, Spring aplica el DDL idempotente de `V1__domain.sql` y `V2__backup.sql`. Hibernate valida el esquema. El directorio `data/` está excluido de Git. Antes de abrir una base de la versión anterior, consultá el [procedimiento de migración y recuperación](FASE_1_PENDIENTES.md).
 
 ## Documentación interactiva
 
@@ -20,7 +20,7 @@ Consulta el historial del proyecto en [CHANGELOG.md](CHANGELOG.md).
 
 ## API v2
 
-Los IDs de los recursos son UUID generados por el servidor. Las fechas se expresan como `YYYY-MM-DD`. La API REST y los archivos de intercambio tienen finalidades distintas. El importador general y la exportación siguen pendientes.
+Los IDs de los recursos son UUID generados por el servidor. Las fechas se expresan como `YYYY-MM-DD`. La API REST y los archivos de intercambio tienen finalidades distintas. La importación general y las exportaciones por selección siguen pendientes.
 
 | Ruta bajo `/api/v2` | Operaciones |
 |---|---|
@@ -51,6 +51,17 @@ Ejemplo ficticio para POST de sesión. Sustituí el UUID por el de un cultivo de
 Permite repetir fecha y actividades. El efectivo resuelto es 35 minutos estimados en este ejemplo. Si no se informa el descanso ni el efectivo, se desconoce el efectivo. PUT reemplaza la sesión completa. Incluí los campos que quieras conservar y revisá su procedencia y precisión. Excluí los campos de respuesta `id`, `version`, `resolvedEffectiveMinutes`, `effectiveOrigin`, `effectiveQuality` y `warnings`.
 
 Mientras la interfaz consuma la API anterior, dejá `cultivation.legacy-compatibility=true` (valor predeterminado). Bloquea escrituras v2 incompatibles con esa lista, incluidas sesiones planificadas, sin fecha, sin actividad o sin duración positiva representable. Con el ajuste en `false`, la API v2 admite sesiones parciales y la lista anterior devuelve 409 si no puede mostrarlas todas.
+
+## Respaldo y restauración
+
+La [guía de la fase 2](BACKUP_RESTORE.md) explica cómo descargar un respaldo JSON 1.0, custodiar la evidencia independiente y probar la restauración en una base vacía. La interfaz todavía utiliza la API anterior.
+
+| Método y ruta | Resultado |
+|---|---|
+| `POST /api/v2/backups` | Respaldo completo y registro local de su SHA-256 |
+| `GET /api/v2/backups/index` | Índice reducido de cultivos, jornadas y sesiones para seleccionar contexto |
+| `POST /api/v2/backups/restore/preview` | Verificación del archivo y del destino, recuentos y token temporal |
+| `POST /api/v2/backups/restore/confirm` | Restauración transaccional del mismo archivo con `X-Restore-Token` |
 
 ## Sesiones de la API anterior
 

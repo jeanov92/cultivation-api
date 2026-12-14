@@ -48,6 +48,17 @@ public class PlannedRest {
         cancelledAt = now;
     }
 
+    public static PlannedRest restore(View source) {
+        var plan = new PlannedRest(source.id(), source.targetDate(), source.cultivationId(),
+                source.plannedAt(), ZoneId.of(source.timeZone()), "restored-" + source.id());
+        if (!plan.scope.equals(source.scope())) {
+            throw new DomainException("INVALID_SCOPE", "Rest scope and cultivation do not match.");
+        }
+        plan.meta = source.meta();
+        if (source.cancelledAt() != null) plan.cancel(source.cancelledAt());
+        return plan;
+    }
+
     private void checkDeadline(Instant now) {
         if (now.atZone(ZoneId.of(timeZone)).toLocalDate().isAfter(targetDate)) {
             throw new DomainException("RETROACTIVE_REST", "The target day has already ended.");

@@ -1,6 +1,7 @@
 package com.micultivo.cultivationapi.calendar;
 
 import com.micultivo.cultivationapi.domain.DomainException;
+import com.micultivo.cultivationapi.domain.RecordIdentities;
 import jakarta.validation.constraints.NotBlank;
 import java.time.Clock;
 import java.time.LocalDate;
@@ -13,16 +14,19 @@ import org.springframework.transaction.annotation.Transactional;
 public class PracticeCalendar {
     private final JdbcTemplate jdbc;
     private final Clock clock;
+    private final RecordIdentities identities;
 
-    public PracticeCalendar(JdbcTemplate jdbc, Clock clock) {
+    public PracticeCalendar(JdbcTemplate jdbc, Clock clock, RecordIdentities identities) {
         this.jdbc = jdbc;
         this.clock = clock;
+        this.identities = identities;
     }
 
     public record Settings(@NotBlank String timeZone, LocalDate catalogKnownFrom) {}
 
     @Transactional
     public Settings configure(Settings settings) {
+        identities.lockForRestore();
         if (!ZoneId.getAvailableZoneIds().contains(settings.timeZone())) {
             throw new DomainException("UNKNOWN_ZONE", "Choose an IANA time zone.");
         }
@@ -52,6 +56,7 @@ public class PracticeCalendar {
 
     // Serialize changes to periods and plans on the single user's calendar row.
     public ZoneId lockZone() {
+        identities.lockForRestore();
         Settings settings = read(true);
         if (settings == null) throw DomainException.conflict("Configure the calendar before planning.");
         return ZoneId.of(settings.timeZone());
