@@ -2,6 +2,13 @@
 
 ## Sin publicar
 
+### Fase 1 de preservación del historial
+
+- Nuevo catálogo con UUID, períodos de actividad, jornadas y sesiones con varias actividades ordenadas.
+- API v2 con tiempos declarados y calculados, procedencia, control de versiones y descansos planificados por día y ámbito.
+- Migración de sesiones anteriores con verificación y recuperación documentadas. Se mantiene la API que usa la interfaz actual.
+- Contrato de intercambio 1.0 documentado. Las operaciones generales de importación y exportación siguen pendientes.
+
 ### Documentación OpenAPI
 
 - Swagger UI permite consultar y probar las cinco operaciones de sesiones desde el navegador.

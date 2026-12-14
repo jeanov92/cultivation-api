@@ -7,6 +7,12 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.micultivo.cultivationapi.error.SessionNotFoundException;
+import com.micultivo.cultivationapi.cultivation.Cultivation;
+import com.micultivo.cultivationapi.domain.Metadata;
+import com.micultivo.cultivationapi.session.api.SessionDetails;
+import com.micultivo.cultivationapi.session.persistence.SessionActivity;
+import java.util.List;
+import java.util.UUID;
 import com.micultivo.cultivationapi.session.api.PatchSessionRequest;
 import com.micultivo.cultivationapi.session.persistence.CultivationSession;
 import com.micultivo.cultivationapi.session.persistence.CultivationSessionRepository;
@@ -34,7 +40,10 @@ class CultivationSessionServiceTest {
     @ValueSource(strings = {"  ", " \t "})
     void patchPreservesNotesAndOmittedFields(String notes) {
         LocalDate date = LocalDate.of(2030, 1, 1);
-        CultivationSession existing = new CultivationSession("Learning", "Reading", date, 20, "Keep this");
+        Cultivation cultivation = new Cultivation(UUID.randomUUID(), Cultivation.Profile.named("Learning"), Metadata.manual());
+        var details = new SessionDetails(cultivation.id(), null, null, date, null, null, null, 20,
+                null, null, null, List.of(new SessionActivity("Reading")), null, "Keep this", Metadata.manual());
+        CultivationSession existing = new CultivationSession(1L, UUID.randomUUID(), cultivation, null, details);
         when(repository.findById(1L)).thenReturn(Optional.of(existing));
         when(repository.saveAndFlush(any(CultivationSession.class))).thenReturn(existing);
 
