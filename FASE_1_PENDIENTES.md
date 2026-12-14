@@ -23,4 +23,4 @@ Conservá el respaldo físico original, la respuesta anterior de sesiones y el e
 
 - Adaptar la interfaz al catálogo y a las sesiones v2 antes de desactivar la compatibilidad. La UI actual agrega minutos sin distinguir su procedencia y no edita todos los campos estructurados.
 - Confirmar los períodos, la cobertura fiable y los estados de realización. Configurar la zona del calendario no completa automáticamente los horarios históricos.
-- La [fase 2](BACKUP_RESTORE.md) incorpora respaldo portable, índice, custodia de evidencia y restauración en destino vacío. En fase 3 implementar el importador con validación del esquema, vista previa y confirmación. En fase 4 integrar la experiencia de uso y las estadísticas, incluidas rachas por período.
+- La [fase 2](BACKUP_RESTORE.md) incorpora respaldo portable, índice, custodia de evidencia y restauración en destino vacío. La [fase 3](IMPORT.md) incorpora la importación por API. En fase 4 queda integrar la experiencia de uso y las estadísticas, incluidas rachas por período.

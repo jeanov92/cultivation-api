@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 import com.micultivo.cultivationapi.error.SessionNotFoundException;
 import com.micultivo.cultivationapi.cultivation.Cultivation;
 import com.micultivo.cultivationapi.domain.Metadata;
+import com.micultivo.cultivationapi.domain.RecordIdentities;
 import com.micultivo.cultivationapi.session.api.SessionDetails;
 import com.micultivo.cultivationapi.session.persistence.SessionActivity;
 import java.util.List;
@@ -31,6 +32,9 @@ import org.mockito.junit.jupiter.MockitoExtension;
 class CultivationSessionServiceTest {
     @Mock
     private CultivationSessionRepository repository;
+
+    @Mock
+    private RecordIdentities identities;
 
     @InjectMocks
     private CultivationSessionService service;

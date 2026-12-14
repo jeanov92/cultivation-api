@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "full",
+  "producer": "example",
+  "cultivations": [
+    {
+      "id": "cd4edd3c-ebb9-4869-8d9c-87089224e0f9",
+      "meta": { "source": "synthetic" },
+      "name": "Laboratorio de ejemplo",
+      "description": "Cultivo simulado de pruebas.",
+      "purpose": "Ensayar el registro.",
+      "goals": ["Comparar dos estrategias."],
+      "preferences": ["Ejemplos breves."],
+      "commitments": ["Revisar un caso límite."]
+    },
+    {
+      "id": "7229942d-88ad-48df-b566-61f8f3a47c11",
+      "meta": { "source": "synthetic" },
+      "name": "Taller de ejemplo"
+    }
+  ],
+  "days": [
+    {
+      "id": "6eb4ae1d-a11e-43b7-bf40-aa9bc7821a3a",
+      "meta": { "source": "synthetic" },
+      "cultivationId": "cd4edd3c-ebb9-4869-8d9c-87089224e0f9",
+      "number": 1,
+      "date": "2001-02-03",
+      "journal": { "reflection": "Dos prácticas independientes." }
+    },
+    {
+      "id": "29577579-8b2e-4861-839f-c4bfcdb297af",
+      "meta": { "source": "synthetic" },
+      "cultivationId": "7229942d-88ad-48df-b566-61f8f3a47c11",
+      "date": "2001-02-04"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "deec14b3-7638-4b5b-b6a5-650061922955",
+      "meta": {
+        "source": "synthetic",
+        "reference": "example-a",
+        "quality": {
+          "/date": "exact",
+          "/totalMinutes": "exact",
+          "/breakMinutes": "exact",
+          "/effectiveMinutes": "exact",
+          "/activities/0/helpLevel": "exact"
+        }
+      },
+      "cultivationId": "cd4edd3c-ebb9-4869-8d9c-87089224e0f9",
+      "dayId": "6eb4ae1d-a11e-43b7-bf40-aa9bc7821a3a",
+      "status": "completed",
+      "date": "2001-02-03",
+      "startedAt": "2001-02-03T10:00-03:00",
+      "endedAt": "2001-02-03T10:30-03:00",
+      "timeZone": "America/Argentina/Buenos_Aires",
+      "totalMinutes": 30,
+      "breakMinutes": 5,
+      "effectiveMinutes": 25,
+      "activities": [
+        {
+          "name": "Ejercicio de prueba",
+          "type": "programming",
+          "exercise": "Invertir una lista",
+          "language": "Java",
+          "difficulty": "Inicial",
+          "helpLevel": 0,
+          "resolutionStatus": "Resuelto",
+          "concepts": ["Iteración"],
+          "tools": ["Editor"],
+          "effectiveMinutes": 20
+        },
+        { "name": "Revisión", "effectiveMinutes": 5 }
+      ],
+      "journal": {
+        "emotionsBefore": "Curiosidad",
+        "emotionsDuring": "Concentración",
+        "emotionsAfter": "Calma",
+        "learnings": "Probar listas vacías.",
+        "difficulties": "Elegir el límite del ciclo.",
+        "results": "Ejemplo verificado.",
+        "nextSteps": "Comparar enfoques."
+      }
+    },
+    {
+      "id": "84a33414-862f-495c-bd51-ac03e2a80e1b",
+      "meta": {
+        "source": "synthetic",
+        "quality": { "/effectiveMinutes": "estimated" }
+      },
+      "cultivationId": "cd4edd3c-ebb9-4869-8d9c-87089224e0f9",
+      "dayId": "6eb4ae1d-a11e-43b7-bf40-aa9bc7821a3a",
+      "status": "completed",
+      "date": "2001-02-03",
+      "startedAt": "2001-02-03T23:50-03:00",
+      "endedAt": "2001-02-04T00:10-03:00",
+      "totalMinutes": 20,
+      "effectiveMinutes": 15,
+      "activities": [{ "name": "Ejercicio de prueba" }],
+      "notes": "El tiempo efectivo es aproximado. Se desconoce el descanso."
+    },
+    {
+      "id": "140cd233-78ff-4494-bd7b-28ec517096d0",
+      "status": "completed",
+      "meta": {
+        "source": "synthetic",
+        "quality": { "/date": "inferred" }
+      },
+      "cultivationId": "7229942d-88ad-48df-b566-61f8f3a47c11",
+      "dayId": "29577579-8b2e-4861-839f-c4bfcdb297af",
+      "date": "2001-02-04",
+      "activities": [
+        { "name": "Movilidad", "trainingType": "Suave" },
+        { "name": "Secuencia", "danceStyle": "Libre", "attributes": { "tempoBpm": 80 } }
+      ],
+      "notes": "Fecha deducida de la jornada de prueba. Duración desconocida."
+    }
+  ],
+  "entries": [
+    {
+      "id": "e83ad785-8608-42bc-b732-a2a979ee08a5",
+      "meta": { "source": "synthetic" },
+      "topic": "Metodología",
+      "text": "Alternar práctica y revisión en este ejemplo."
+    }
+  ],
+  "references": [
+    {
+      "id": "21bfd22b-43a6-43b5-a010-4516da32e933",
+      "meta": { "source": "synthetic", "quality": { "/value": "estimated" } },
+      "cultivationId": "cd4edd3c-ebb9-4869-8d9c-87089224e0f9",
+      "from": "2001-02-03",
+      "through": "2001-02-03",
+      "metric": "effectiveMinutes",
+      "value": 45
+    }
+  ]
+}

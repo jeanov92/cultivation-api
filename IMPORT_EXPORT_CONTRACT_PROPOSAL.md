@@ -874,7 +874,7 @@ Por ejemplo, si se editaron las notas en la app y vuelve el archivo original, la
 
 ### 6.4 API y reporte de importación
 
-Las rutas del MVP son independientes de la versión del archivo. `POST /api/imports/preview` recibe el documento. `POST /api/imports/confirm` recibe el mismo documento, la huella y decisiones por ID. Para restaurar usar una operación explícita separada con su propia previsualización. `GET /api/exports` permite descargar por tipo y filtros. Ninguna de estas rutas existe todavía.
+Las rutas del MVP son independientes de la versión del archivo. `POST /api/imports/preview` recibe el documento. `POST /api/imports/confirm` recibe el mismo documento, la huella y decisiones por ID. Para restaurar usar una operación explícita separada con su propia previsualización. La descarga por tipo y filtros mediante `GET /api/exports` sigue pendiente.
 
 - Vista previa procesable con 200, `canConfirm`, `previewHash`, recuentos propuestos y lista de incidencias. Por elemento incluir `collection`, `id` cuando se conozca, `path`, `action`, `code` y `message`. Un nivel de ayuda fuera de rango en la primera actividad de la primera sesión se señala en `/sessions/0/activities/0/helpLevel`.
 - Confirmación con `committed`, contadores totales y por colección de `imported`, `updated`, `skipped`, `rejected` y `conflicts`. Un único resultado principal por registro, advertencias aparte. Las actividades no inflan el número de sesiones. Si hubo reversión, altas y actualizaciones efectivas son cero. Distinguir las operaciones válidas pendientes como `notApplied`.
@@ -1140,4 +1140,4 @@ El diseño y la secuencia de fases están aprobados. La implementación queda fu
 
 **Alternativa de menor intervención.** Si se pospone la evolución de la base, se puede diseñar primero una exportación del CRUD y un diagnóstico de compatibilidad que identifique filas representables. Su límite sería una actividad, fecha conocida, minutos positivos y el trío único. Conservar el resto en el archivo canónico para una fase posterior. No sería una importación histórica íntegra. Tampoco conviene esconder un segundo modelo completo dentro de `notes`.
 
-**Seguimiento.** El esquema y los ejemplos de este documento describen el contrato objetivo. El [README](README.md) documenta la API anterior y la API v2 disponibles. La [guía de respaldo y restauración](BACKUP_RESTORE.md) explica el alcance operativo de la fase 2. La migración puntual del historial existente es independiente del importador general previsto para la fase 3.
+**Seguimiento.** El esquema y los ejemplos de este documento describen el contrato objetivo. El [README](README.md) documenta la API anterior y la API v2 disponibles. La [guía de respaldo y restauración](BACKUP_RESTORE.md) explica el alcance operativo de la fase 2. La [guía de importación](IMPORT.md) explica el alcance de la fase 3 y sus diferencias con la migración puntual.

@@ -92,6 +92,10 @@ public record SessionTime(Integer totalMinutes, Integer breakMinutes, Integer ef
         }
     }
 
+    public static Instant startInstant(String startedAt, String timeZone) {
+        return instant(startedAt, timeZone == null ? null : ZoneId.of(timeZone));
+    }
+
     private static Instant instant(String value, ZoneId zone) {
         if (value == null) return null;
         if (!MOMENT.matcher(value).matches()) throw new DateTimeException("Invalid timestamp");

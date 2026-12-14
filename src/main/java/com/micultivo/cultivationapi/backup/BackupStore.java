@@ -17,7 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-class BackupStore {
+public class BackupStore {
     private final JdbcTemplate jdbc;
     private final EntityManager entities;
     private final PracticeCalendar calendar;
@@ -36,7 +36,14 @@ class BackupStore {
     }
 
     BackupDocument snapshot(Instant generatedAt) {
-        var settings = calendar.settings();
+        return snapshot(generatedAt, calendar.settings());
+    }
+
+    public BackupDocument importState() {
+        return snapshot(Instant.EPOCH, calendar.settingsIfConfigured());
+    }
+
+    private BackupDocument snapshot(Instant generatedAt, PracticeCalendar.Settings settings) {
         var cultivations = catalog.list(null).stream().map(c -> {
             var node = format.object(c);
             if (c.activePeriods().isEmpty()) node.remove("activePeriods");
@@ -143,7 +150,7 @@ class BackupStore {
         }
     }
 
-    private void storeItem(String kind, ObjectNode item) {
+    public void storeItem(String kind, ObjectNode item) {
         UUID id = UUID.fromString(item.required("id").asText());
         UUID owner = item.has("cultivationId") ? UUID.fromString(item.get("cultivationId").asText()) : null;
         identities.register(id, kind);

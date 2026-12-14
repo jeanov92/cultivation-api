@@ -52,6 +52,15 @@ class StructuredApiIntegrationTest {
     }
 
     @Test
+    void importBlocksSessionsTheLegacyListCannotRepresent() throws Exception {
+        var document = new org.springframework.core.io.ClassPathResource("contract/example-5-1.json");
+        mvc.perform(post("/api/imports/preview").contentType(APPLICATION_JSON).content(document.getContentAsByteArray()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.canConfirm").value(false))
+                .andExpect(jsonPath("$.items[6].code").value("LEGACY_UI_INCOMPATIBLE"));
+    }
+
+    @Test
     void catalogueKeepsClosedPeriodsAndRejectsOverlap() throws Exception {
         configure();
         String id = createCultivation("Test");

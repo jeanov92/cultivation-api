@@ -14,7 +14,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 
 @Component
-class BackupFormat {
+public class BackupFormat {
     static final int MAX_BYTES = 10 * 1024 * 1024;
     private final ObjectMapper json;
 
@@ -26,11 +26,11 @@ class BackupFormat {
         json.getFactory().setStreamReadConstraints(StreamReadConstraints.builder().maxNestingDepth(32).build());
     }
 
-    ObjectNode object(Object value) {
+    public ObjectNode object(Object value) {
         return json.valueToTree(value);
     }
 
-    <T> T readFields(ObjectNode node, Class<T> type, String... excluded) {
+    public <T> T readFields(ObjectNode node, Class<T> type, String... excluded) {
         ObjectNode fields = node.deepCopy().without(List.of(excluded));
         T value = json.convertValue(fields, type);
         require(fields.equals(object(value)));

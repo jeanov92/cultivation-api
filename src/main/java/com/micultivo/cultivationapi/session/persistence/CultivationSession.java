@@ -162,6 +162,11 @@ public class CultivationSession {
                 t.effectiveMinutes(), minuteSources, activities.isEmpty() ? null : List.copyOf(activities), journal, notes, meta);
     }
 
+    public boolean legacyCompatible() {
+        return date != null && !getActivity().isBlank() && getDurationInMinutes() != null
+                && getDurationInMinutes() > 0 && !"planned".equals(status);
+    }
+
     public Long getId() { return id; }
     public UUID publicId() { return publicId; }
     public Long version() { return version; }

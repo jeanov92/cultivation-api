@@ -65,6 +65,11 @@ public class Cultivation {
         if (profile.notes() != null) notes = profile.notes();
     }
 
+    public void updateProfile(Profile profile, Metadata metadata) {
+        edit(profile);
+        this.meta = metadata;
+    }
+
     public void activate(LocalDate from) {
         if (!activePeriods.isEmpty()) {
             LocalDate end = activePeriods.getLast().until();

@@ -42,6 +42,17 @@ public class PracticeDay {
         this.meta = meta;
     }
 
+    public void updateDetails(PracticeDay source) {
+        if (!id.equals(source.id) || !cultivation.id().equals(source.cultivation.id())) {
+            throw new DomainException("DAY_MISMATCH", "A day cannot change its cultivation.");
+        }
+        number = source.number;
+        date = source.date;
+        journal = source.journal;
+        notes = source.notes;
+        meta = source.meta;
+    }
+
     public UUID id() { return id; }
     public Cultivation cultivation() { return cultivation; }
     public Integer number() { return number; }

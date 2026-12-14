@@ -2,6 +2,12 @@
 
 ## Sin publicar
 
+### Fase 3 de importación
+
+- Validación de historial, selección e incrementos JSON 1.0 con vista previa y reporte por registro.
+- Revisión de coincidencias, correcciones y advertencias antes de escribir. Protección de UUID retirados, períodos y planes.
+- Confirmación transaccional con verificación de la revisión y de los datos guardados. Se mantiene la compatibilidad con la interfaz anterior.
+
 ### Fase 2 de respaldo y restauración
 
 - Respaldo completo en JSON 1.0 e índice reducido para elegir contexto por UUID.

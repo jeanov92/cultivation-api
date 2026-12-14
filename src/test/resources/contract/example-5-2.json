@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "incremental",
+  "producer": "example",
+  "sessions": [
+    {
+      "id": "7a158772-c950-48c9-976f-e5df905bc734",
+      "meta": {
+        "source": "synthetic",
+        "reference": "example-b",
+        "quality": { "/date": "exact", "/effectiveMinutes": "exact" }
+      },
+      "cultivationId": "cd4edd3c-ebb9-4869-8d9c-87089224e0f9",
+      "status": "completed",
+      "date": "2001-02-05",
+      "effectiveMinutes": 12,
+      "activities": [{ "name": "Lectura", "tools": ["Manual de ejemplo"] }],
+      "journal": { "reflection": "Comparar con el ejercicio anterior." }
+    }
+  ]
+}

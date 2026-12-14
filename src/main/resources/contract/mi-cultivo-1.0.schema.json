@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mi Cultivo 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "producer"],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "kind": { "enum": ["full", "incremental", "selection", "backup"] },
+    "producer": { "$ref": "#/$defs/text" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "cultivations": { "type": "array", "items": { "$ref": "#/$defs/cultivation" } },
+    "days": { "type": "array", "items": { "$ref": "#/$defs/day" } },
+    "sessions": { "type": "array", "items": { "$ref": "#/$defs/session" } },
+    "entries": { "type": "array", "items": { "$ref": "#/$defs/entry" } },
+    "references": { "type": "array", "items": { "$ref": "#/$defs/reference" } },
+    "plannedRests": { "type": "array", "items": { "$ref": "#/$defs/plannedRest" } },
+    "calendar": { "$ref": "#/$defs/calendar" },
+    "retiredIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/id" } }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "incremental" } } },
+      "then": {
+        "anyOf": [
+          { "required": ["cultivations"], "properties": { "cultivations": { "type": "array", "minItems": 1 } } },
+          { "required": ["days"], "properties": { "days": { "type": "array", "minItems": 1 } } },
+          { "required": ["sessions"], "properties": { "sessions": { "type": "array", "minItems": 1 } } },
+          { "required": ["entries"], "properties": { "entries": { "type": "array", "minItems": 1 } } },
+          { "required": ["references"], "properties": { "references": { "type": "array", "minItems": 1 } } },
+          { "required": ["plannedRests"], "properties": { "plannedRests": { "type": "array", "minItems": 1 } } }
+        ]
+      },
+      "else": { "required": ["cultivations", "days", "sessions", "entries", "references"] }
+    },
+    {
+      "if": { "properties": { "kind": { "const": "backup" } } },
+      "then": { "required": ["generatedAt", "retiredIds", "calendar", "plannedRests"] },
+      "else": { "not": { "anyOf": [{ "required": ["retiredIds"] }, { "required": ["calendar"] }] } }
+    }
+  ],
+  "$defs": {
+    "id": { "type": "string", "format": "uuid", "pattern": "^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$" },
+    "text": { "type": "string", "pattern": "\\S" },
+    "name": { "type": "string", "pattern": "\\S", "maxLength": 255 },
+    "texts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/text" } },
+    "date": { "type": "string", "format": "date", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "moment": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T([01][0-9]|2[0-3]):[0-5][0-9](:[0-5][0-9])?(Z|[+-]([01][0-9]|2[0-3]):[0-5][0-9])?$"
+    },
+    "minutes": { "type": "integer", "minimum": 0, "maximum": 2147483647 },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source"],
+      "properties": {
+        "source": { "$ref": "#/$defs/text" },
+        "reference": { "$ref": "#/$defs/text" },
+        "quality": {
+          "type": "object",
+          "propertyNames": { "pattern": "^/([^~/]|~[01])+(/([^~/]|~[01])+)*$" },
+          "additionalProperties": { "enum": ["exact", "estimated", "inferred"] }
+        }
+      }
+    },
+    "journal": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "properties": {
+        "emotionsBefore": { "$ref": "#/$defs/text" },
+        "emotionsDuring": { "$ref": "#/$defs/text" },
+        "emotionsAfter": { "$ref": "#/$defs/text" },
+        "learnings": { "$ref": "#/$defs/text" },
+        "reflection": { "$ref": "#/$defs/text" },
+        "difficulties": { "$ref": "#/$defs/text" },
+        "results": { "$ref": "#/$defs/text" },
+        "nextSteps": { "$ref": "#/$defs/text" }
+      }
+    },
+    "calendar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeZone"],
+      "properties": {
+        "timeZone": { "$ref": "#/$defs/text" },
+        "catalogKnownFrom": { "$ref": "#/$defs/date" }
+      }
+    },
+    "activePeriod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["from"],
+      "properties": {
+        "from": { "$ref": "#/$defs/date" },
+        "until": { "$ref": "#/$defs/date" }
+      }
+    },
+    "plannedRest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "meta", "targetDate", "plannedAt", "timeZone", "scope"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "meta": { "$ref": "#/$defs/meta" },
+        "targetDate": { "$ref": "#/$defs/date" },
+        "plannedAt": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]([.][0-9]+)?(Z|[+-][0-9]{2}:[0-9]{2})$"
+        },
+        "cancelledAt": { "$ref": "#/$defs/plannedRest/properties/plannedAt" },
+        "timeZone": { "$ref": "#/$defs/text" },
+        "scope": { "enum": ["global", "cultivation"] },
+        "cultivationId": { "$ref": "#/$defs/id" }
+      },
+      "if": { "properties": { "scope": { "const": "cultivation" } } },
+      "then": { "required": ["cultivationId"] },
+      "else": { "not": { "required": ["cultivationId"] } }
+    },
+    "cultivation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "meta", "name"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "meta": { "$ref": "#/$defs/meta" },
+        "name": { "$ref": "#/$defs/name" },
+        "description": { "$ref": "#/$defs/text" },
+        "purpose": { "$ref": "#/$defs/text" },
+        "createdOn": { "$ref": "#/$defs/date" },
+        "activePeriods": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/activePeriod" } },
+        "goals": { "$ref": "#/$defs/texts" },
+        "preferences": { "$ref": "#/$defs/texts" },
+        "commitments": { "$ref": "#/$defs/texts" },
+        "notes": { "type": "string" }
+      }
+    },
+    "day": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "meta", "cultivationId"],
+      "anyOf": [
+        { "required": ["number"] }, { "required": ["date"] },
+        { "required": ["journal"] }, { "required": ["notes"], "properties": { "notes": { "$ref": "#/$defs/text" } } }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "meta": { "$ref": "#/$defs/meta" },
+        "cultivationId": { "$ref": "#/$defs/id" },
+        "number": { "type": "integer", "minimum": 1 },
+        "date": { "$ref": "#/$defs/date" },
+        "journal": { "$ref": "#/$defs/journal" },
+        "notes": { "type": "string" }
+      }
+    },
+    "activity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name"],
+      "properties": {
+        "name": { "$ref": "#/$defs/name" },
+        "type": { "$ref": "#/$defs/text" },
+        "effectiveMinutes": { "$ref": "#/$defs/minutes" },
+        "exercise": { "$ref": "#/$defs/text" },
+        "language": { "$ref": "#/$defs/text" },
+        "difficulty": { "$ref": "#/$defs/text" },
+        "helpLevel": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "resolutionStatus": { "$ref": "#/$defs/text" },
+        "concepts": { "$ref": "#/$defs/texts" },
+        "trainingType": { "$ref": "#/$defs/text" },
+        "danceStyle": { "$ref": "#/$defs/text" },
+        "tools": { "$ref": "#/$defs/texts" },
+        "attributes": {
+          "type": "object",
+          "propertyNames": { "pattern": "^[a-zA-Z][a-zA-Z0-9_]{0,63}$" },
+          "additionalProperties": {
+            "anyOf": [
+              { "$ref": "#/$defs/text" }, { "type": "boolean" },
+              { "type": "number" }, { "$ref": "#/$defs/texts" }
+            ]
+          }
+        },
+        "notes": { "type": "string" }
+      }
+    },
+    "session": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "meta", "cultivationId"],
+      "anyOf": [
+        { "required": ["date"] }, { "required": ["startedAt"] }, { "required": ["endedAt"] },
+        { "required": ["activities"] }, { "required": ["journal"] },
+        { "required": ["totalMinutes"] }, { "required": ["effectiveMinutes"] },
+        { "required": ["notes"], "properties": { "notes": { "$ref": "#/$defs/text" } } }
+      ],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "meta": { "$ref": "#/$defs/meta" },
+        "cultivationId": { "$ref": "#/$defs/id" },
+        "dayId": { "$ref": "#/$defs/id" },
+        "status": { "enum": ["completed", "planned"] },
+        "minuteSources": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "totalMinutes": { "$ref": "#/$defs/text" },
+            "breakMinutes": { "$ref": "#/$defs/text" },
+            "effectiveMinutes": { "$ref": "#/$defs/text" }
+          }
+        },
+        "date": { "$ref": "#/$defs/date" },
+        "startedAt": { "$ref": "#/$defs/moment" },
+        "endedAt": { "$ref": "#/$defs/moment" },
+        "timeZone": { "$ref": "#/$defs/text" },
+        "totalMinutes": { "type": "integer", "minimum": 1, "maximum": 2147483647 },
+        "breakMinutes": { "$ref": "#/$defs/minutes" },
+        "effectiveMinutes": { "$ref": "#/$defs/minutes" },
+        "activities": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/activity" } },
+        "journal": { "$ref": "#/$defs/journal" },
+        "notes": { "type": "string" }
+      }
+    },
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "meta", "topic", "text"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "meta": { "$ref": "#/$defs/meta" },
+        "cultivationId": { "$ref": "#/$defs/id" },
+        "date": { "$ref": "#/$defs/date" },
+        "topic": { "$ref": "#/$defs/text" },
+        "text": { "$ref": "#/$defs/text" },
+        "notes": { "type": "string" }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "meta", "metric", "value"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "meta": { "$ref": "#/$defs/meta" },
+        "cultivationId": { "$ref": "#/$defs/id" },
+        "from": { "$ref": "#/$defs/date" },
+        "through": { "$ref": "#/$defs/date" },
+        "metric": { "enum": ["effectiveMinutes", "totalMinutes", "sessionCount", "activeDays"] },
+        "value": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

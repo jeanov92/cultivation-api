@@ -1,0 +1,28 @@
+{
+  "schemaVersion": "1.0",
+  "kind": "incremental",
+  "producer": "example",
+  "sessions": [
+    {
+      "id": "457afefe-27d9-490d-9867-4dbea4e7ee0f",
+      "meta": { "source": "synthetic", "quality": { "/totalMinutes": "exact" } },
+      "cultivationId": "cd4edd3c-ebb9-4869-8d9c-87089224e0f9",
+      "status": "completed",
+      "date": "2001-02-06",
+      "totalMinutes": 30
+    },
+    {
+      "id": "47520295-885a-4aa5-b1c1-f0c66efb271c",
+      "meta": {
+        "source": "synthetic",
+        "quality": { "/totalMinutes": "exact", "/breakMinutes": "estimated" }
+      },
+      "minuteSources": { "breakMinutes": "synthetic-note" },
+      "cultivationId": "cd4edd3c-ebb9-4869-8d9c-87089224e0f9",
+      "status": "completed",
+      "date": "2001-02-06",
+      "totalMinutes": 40,
+      "breakMinutes": 10
+    }
+  ]
+}

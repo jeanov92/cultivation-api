@@ -54,6 +54,10 @@ public class PracticeCalendar {
         return result;
     }
 
+    public Settings settingsIfConfigured() {
+        return read(false);
+    }
+
     // Serialize changes to periods and plans on the single user's calendar row.
     public ZoneId lockZone() {
         identities.lockForRestore();

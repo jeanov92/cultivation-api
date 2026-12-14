@@ -35,6 +35,7 @@ public class CultivationSessionService {
 
     @Transactional
     public SessionResponse create(CreateSessionRequest request) {
+        identities.lockForRestore();
         Cultivation cultivation = resolve(request.cultivation());
         SessionDetails details = new SessionDetails(cultivation.id(), null, null, request.date(),
                 null, null, null, request.durationInMinutes(), null, null, null,
@@ -56,6 +57,7 @@ public class CultivationSessionService {
 
     @Transactional
     public SessionResponse patch(long id, PatchSessionRequest request) {
+        identities.lockForRestore();
         CultivationSession session = requireSession(id);
         Cultivation target = request.cultivation() == null || request.cultivation().equals(session.getCultivation())
                 ? session.cultivation() : resolve(request.cultivation());
@@ -68,6 +70,7 @@ public class CultivationSessionService {
 
     @Transactional
     public void delete(long id) {
+        identities.lockForRestore();
         CultivationSession session = requireSession(id);
         identities.retire(session.publicId());
         repository.delete(session);
@@ -95,8 +98,7 @@ public class CultivationSessionService {
     }
 
     private SessionResponse toResponse(CultivationSession session) {
-        if ("planned".equals(session.details().status()) || session.getDate() == null || session.getActivity().isBlank()
-                || session.getDurationInMinutes() == null || session.getDurationInMinutes() <= 0) {
+        if (!session.legacyCompatible()) {
             throw DomainException.conflict("The legacy format cannot represent this session. Use /api/v2/sessions.");
         }
         return new SessionResponse(session.getId(), session.getCultivation(), session.getActivity(),

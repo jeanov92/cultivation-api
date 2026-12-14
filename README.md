@@ -20,7 +20,7 @@ Consulta el historial del proyecto en [CHANGELOG.md](CHANGELOG.md).
 
 ## API v2
 
-Los IDs de los recursos son UUID generados por el servidor. Las fechas se expresan como `YYYY-MM-DD`. La API REST y los archivos de intercambio tienen finalidades distintas. La importación general y las exportaciones por selección siguen pendientes.
+Las altas locales reciben UUID del servidor. Las importaciones conservan los UUID del archivo. Las fechas se expresan como `YYYY-MM-DD`. La exportación por selección sigue pendiente.
 
 | Ruta bajo `/api/v2` | Operaciones |
 |---|---|
@@ -62,6 +62,15 @@ La [guía de la fase 2](BACKUP_RESTORE.md) explica cómo descargar un respaldo J
 | `GET /api/v2/backups/index` | Índice reducido de cultivos, jornadas y sesiones para seleccionar contexto |
 | `POST /api/v2/backups/restore/preview` | Verificación del archivo y del destino, recuentos y token temporal |
 | `POST /api/v2/backups/restore/confirm` | Restauración transaccional del mismo archivo con `X-Restore-Token` |
+
+## Importar historial de ChatGPT
+
+Usá la [guía de importación](IMPORT.md) para revisar un documento JSON 1.0, comparar cambios y resolver coincidencias. Conservá una copia del archivo aceptado con sus UUID. La compatibilidad con la interfaz anterior sigue habilitada por defecto.
+
+| Método y ruta | Resultado |
+|---|---|
+| `POST /api/imports/preview` | Revisión sin escrituras, coincidencias, advertencias, impacto y huella |
+| `POST /api/imports/confirm` | Confirmación del mismo documento con la huella y las decisiones por UUID |
 
 ## Sesiones de la API anterior
 

@@ -74,6 +74,7 @@ public class CatalogService {
 
     @Transactional
     public CultivationView edit(UUID id, Cultivation.Profile profile) {
+        identities.lockForRestore();
         var cultivation = require(id);
         cultivation.edit(profile);
         return CultivationView.of(cultivation);

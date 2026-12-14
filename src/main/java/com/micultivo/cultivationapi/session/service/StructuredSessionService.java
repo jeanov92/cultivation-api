@@ -83,9 +83,7 @@ public class StructuredSessionService {
     }
 
     private View save(CultivationSession session) {
-        if (legacyCompatibility && (session.getDate() == null || session.getActivity().isBlank()
-                || session.getDurationInMinutes() == null || session.getDurationInMinutes() <= 0
-                || "planned".equals(session.details().status()))) {
+        if (legacyCompatibility && !session.legacyCompatible()) {
             throw DomainException.conflict("The current UI needs a date, an activity and positive minutes. It cannot display planned sessions.");
         }
         return View.of(sessions.saveAndFlush(session));
@@ -100,6 +98,7 @@ public class StructuredSessionService {
     }
 
     private CultivationSession requireVersion(UUID id, long version) {
+        identities.lockForRestore();
         var session = require(id);
         if (session.version() != version) throw DomainException.conflict("Reload the current session version.");
         return session;
